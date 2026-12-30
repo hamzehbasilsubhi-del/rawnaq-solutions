@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rawnaq Solutions | Digital Experiences That Drive Growth</title>
+  <meta name="description" content="Rawnaq Solutions is a technology company in Abu Dhabi specializing in website development, mobile app development, UI/UX design, and custom software solutions." />
+  <meta property="og:title" content="Rawnaq Solutions | rawnaq.pro" />
+  <meta property="og:description" content="From powerful websites to innovative mobile applications, we transform your ideas into digital solutions." />
+  <meta property="og:url" content="https://rawnaq.pro" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+  <!-- Fonts: Montserrat (EN) + Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#061329',
+            bgSecondary: '#0B1C38',
+            cardBg: '#102441',
+            brandBlue: '#087FE5',
+            brandCyan: '#16B9ED',
+            textLight: '#E8EDF5',
+            textMuted: '#A7B5C8',
+          },
+          fontFamily: {
+            en: ['Montserrat', 'sans-serif'],
+            ar: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-bgPrimary text-textLight font-en antialiased selection:bg-brandCyan/30 selection:text-white overflow-x-hidden">
+
+  <!-- Background Grid & Glow -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0 opacity-40"></div>
+  <div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-brandBlue/15 rounded-full blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-brandCyan/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-bgPrimary/80 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img src="assets/images/logo.png" alt="Rawnaq Solutions Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');" />
+        <div id="fallback-logo" class="hidden flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brandCyan to-brandBlue flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-brandBlue/30">R</div>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-lg tracking-tight text-white">Rawnaq</span>
+            <span class="block text-[9px] tracking-[0.25em] text-textMuted uppercase">Solutions</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-textMuted">
+        <a href="#home" class="hover:text-white transition" data-i18n="nav.home">Home</a>
+        <a href="#about" class="hover:text-white transition" data-i18n="nav.about">About</a>
+        <div class="relative group py-2">
+          <a href="#services" class="hover:text-white transition flex items-center gap-1" data-i18n="nav.services">
+            Services <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+          <div class="absolute top-full ltr:left-0 rtl:right-0 w-60 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div class="bg-cardBg border border-white/10 rounded-xl shadow-2xl p-2 flex flex-col gap-1">
+              <a href="#services" class="px-4 py-2.5 rounded-lg hover:bg-white/5 text-textLight text-xs font-semibold" data-i18n="services.s1.title">Website Development</a>
+              <a href="#services" class="px-4 py-2.5 rounded-lg hover:bg-white/5 text-textLight text-xs font-semibold" data-i18n="services.s2.title">Mobile App Development</a>
+              <a href="#services" class="px-4 py-2.5 rounded-lg hover:bg-white/5 text-textLight text-xs font-semibold" data-i18n="services.s3.title">UI/UX Design</a>
+              <a href="#services" class="px-4 py-2.5 rounded-lg hover:bg-white/5 text-textLight text-xs font-semibold" data-i18n="services.s4.title">Custom Software</a>
+            </div>
+          </div>
+        </div>
+        <a href="#portfolio" class="hover:text-white transition" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#insights" class="hover:text-white transition" data-i18n="nav.insights">Insights</a>
+        <a href="#contact" class="hover:text-white transition" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="hidden lg:flex items-center gap-4">
+        <button id="langToggle" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-textLight hover:border-brandCyan hover:text-brandCyan transition flex items-center gap-1.5">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>AR</span>
+        </button>
+        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brandBlue to-brandCyan text-white text-sm font-semibold shadow-lg shadow-brandBlue/25 hover:opacity-90 transition" data-i18n="nav.cta">
+          Start a Project
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex lg:hidden items-center gap-3">
+        <button id="langToggleMobile" class="px-2.5 py-1 rounded border border-white/15 text-xs font-semibold text-textLight">AR</button>
+        <button id="mobileMenuBtn" class="p-2 text-textLight hover:text-brandCyan" aria-label="Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-bgSecondary border-t border-white/10 px-6 py-5 space-y-4">
+      <a href="#home" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.home">Home</a>
+      <a href="#about" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.about">About</a>
+      <a href="#services" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.services">Services</a>
+      <a href="#portfolio" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#insights" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.insights">Insights</a>
+      <a href="#contact" class="block text-textLight hover:text-brandCyan mobile-link" data-i18n="nav.contact">Contact</a>
+      <a href="#contact" class="block text-center py-3 rounded-lg bg-gradient-to-r from-brandBlue to-brandCyan text-white font-semibold mobile-link" data-i18n="nav.cta">Start a Project</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- SECTION 01: HERO -->
+    <section id="home" class="pt-32 pb-20 lg:pt-44 lg:pb-32 min-h-[90vh] flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brandBlue/10 border border-brandCyan/30 text-brandCyan text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-brandCyan animate-pulse"></span>
+            <span data-i18n="hero.badge">Abu Dhabi, UAE • Digital Technology Partner</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.12] tracking-tight" data-i18n="hero.title">
+            WE BUILD DIGITAL EXPERIENCES <span class="text-gradient">THAT DRIVE GROWTH.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-textMuted max-w-2xl leading-relaxed" data-i18n="hero.subtitle">
+            From powerful websites to innovative mobile applications, we transform your ideas into digital solutions that move your business forward.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-3">
+            <a href="#contact" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan text-white font-semibold text-sm shadow-xl shadow-brandBlue/30 hover:scale-[1.02] transition flex items-center gap-2">
+              <span data-i18n="hero.ctaPrimary">START YOUR PROJECT</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+            </a>
+            <a href="#services" class="px-7 py-3.5 rounded-xl bg-cardBg border border-white/10 text-white font-semibold text-sm hover:border-brandCyan/50 transition" data-i18n="hero.ctaSecondary">
+              EXPLORE OUR SERVICES
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-md rounded-2xl p-2 bg-gradient-to-br from-brandCyan/30 via-transparent to-brandBlue/30">
+            <img src="assets/images/hero-mockup.png" alt="Rawnaq Digital Solutions Mockup" class="rounded-xl w-full h-auto object-cover shadow-2xl" onerror="this.style.display='none'; document.getElementById('hero-placeholder').classList.remove('hidden');" />
+            <!-- Stylish Fallback Visual until user adds image -->
+            <div id="hero-placeholder" class="hidden rounded-xl bg-cardBg/90 border border-white/10 p-6 shadow-2xl backdrop-blur-md space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-red-500/70"></span>
+                  <span class="w-3 h-3 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-3 h-3 rounded-full bg-green-500/70"></span>
+                </div>
+                <span class="text-xs text-textMuted font-mono">rawnaq.pro</span>
+              </div>
+              <div class="h-32 rounded-lg bg-gradient-to-br from-brandBlue/30 to-brandCyan/10 border border-brandCyan/20 flex flex-col items-center justify-center p-4 text-center">
+                <i data-lucide="layers" class="w-8 h-8 text-brandCyan mb-2"></i>
+                <p class="text-xs text-white font-semibold">Web & Mobile Engineering</p>
+                <p class="text-[11px] text-textMuted mt-1">Place your 3D image at assets/images/hero-mockup.png</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-lg bg-bgSecondary border border-white/5">
+                  <i data-lucide="smartphone" class="w-5 h-5 text-brandCyan mb-1"></i>
+                  <div class="text-xs font-semibold text-white">iOS & Android</div>
+                </div>
+                <div class="p-3 rounded-lg bg-bgSecondary border border-white/5">
+                  <i data-lucide="globe" class="w-5 h-5 text-brandBlue mb-1"></i>
+                  <div class="text-xs font-semibold text-white">Web Platforms</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: TRUST & VALUE / ABOUT -->
+    <section id="about" class="py-20 bg-bgSecondary/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4" data-i18n="about.title">YOUR DIGITAL JOURNEY STARTS HERE.</h2>
+          <p class="text-textMuted text-base sm:text-lg" data-i18n="about.subtitle">
+            Technology should do more than look impressive. It should solve problems, create opportunities, and help businesses grow.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card-premium p-7 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.v1.title">Innovation</h3>
+            <p class="text-sm text-textMuted leading-relaxed" data-i18n="about.v1.desc">Modern technology and creative thinking applied to real business challenges.</p>
+          </div>
+          <div class="card-premium p-7 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.v2.title">Quality</h3>
+            <p class="text-sm text-textMuted leading-relaxed" data-i18n="about.v2.desc">Carefully developed digital experiences focused on reliability and performance.</p>
+          </div>
+          <div class="card-premium p-7 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="handshake" class="w-6 h-6"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="about.v3.title">Partnership</h3>
+            <p class="text-sm text-textMuted leading-relaxed" data-i18n="about.v3.desc">Solutions built around your business goals with transparent collaboration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SERVICES -->
+    <section id="services" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-brandCyan text-xs font-bold uppercase tracking-[0.2em]" data-i18n="services.badge">OUR SERVICES</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="services.heading">SMART DIGITAL SOLUTIONS. BUILT FOR YOUR SUCCESS.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Service 1 -->
+          <div class="card-premium rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-8 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="monitor" class="w-6 h-6"></i></div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="services.s1.title">Website Development</h3>
+              <p class="text-sm font-semibold text-brandCyan mb-3" data-i18n="services.s1.tagline">Websites That Work as Hard as You Do.</p>
+              <p class="text-sm text-textMuted mb-5 leading-relaxed" data-i18n="services.s1.desc">We design and develop modern, responsive, and high-performance websites that strengthen your digital presence and support your business objectives.</p>
+              <ul class="grid grid-cols-2 gap-2 text-xs text-textLight mb-6">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Corporate Websites</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> E-commerce</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Custom Web Platforms</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Landing Pages</li>
+              </ul>
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-brandCyan hover:text-white transition">
+                <span data-i18n="services.s1.cta">Explore Website Development</span> <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card-premium rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-8 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="services.s2.title">Mobile App Development</h3>
+              <p class="text-sm font-semibold text-brandCyan mb-3" data-i18n="services.s2.tagline">Your Ideas. In Your Customers' Hands.</p>
+              <p class="text-sm text-textMuted mb-5 leading-relaxed" data-i18n="services.s2.desc">We transform ideas into intuitive mobile applications designed to deliver seamless user experiences and practical functionality.</p>
+              <ul class="grid grid-cols-2 gap-2 text-xs text-textLight mb-6">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> iOS Applications</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Android Applications</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Cross-Platform</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> App Maintenance</li>
+              </ul>
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-brandCyan hover:text-white transition">
+                <span data-i18n="services.s2.cta">Explore App Development</span> <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card-premium rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-8 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="pen-tool" class="w-6 h-6"></i></div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="services.s3.title">UI/UX Design</h3>
+              <p class="text-sm font-semibold text-brandCyan mb-3" data-i18n="services.s3.tagline">Design That Connects. Experiences That Matter.</p>
+              <p class="text-sm text-textMuted mb-5 leading-relaxed" data-i18n="services.s3.desc">We create user-centered interfaces that combine visual excellence, intuitive navigation, and meaningful digital experiences.</p>
+              <ul class="grid grid-cols-2 gap-2 text-xs text-textLight mb-6">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Wireframing</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Prototypes</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Design Systems</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Web & Mobile UI</li>
+              </ul>
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-brandCyan hover:text-white transition">
+                <span data-i18n="services.s3.cta">Explore UI/UX Design</span> <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card-premium rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-8 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-brandBlue/15 text-brandCyan flex items-center justify-center mb-5"><i data-lucide="cpu" class="w-6 h-6"></i></div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="services.s4.title">Custom Software Development</h3>
+              <p class="text-sm font-semibold text-brandCyan mb-3" data-i18n="services.s4.tagline">Technology Tailored to Your Business.</p>
+              <p class="text-sm text-textMuted mb-5 leading-relaxed" data-i18n="services.s4.desc">We develop customized digital solutions that address unique business requirements, improve workflows, and support operational efficiency.</p>
+              <ul class="grid grid-cols-2 gap-2 text-xs text-textLight mb-6">
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Management Systems</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Dashboards</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> API Integrations</li>
+                <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brandCyan"></i> Automation</li>
+              </ul>
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-brandCyan hover:text-white transition">
+                <span data-i18n="services.s4.cta">Explore Custom Solutions</span> <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: WHY CHOOSE RAWNAQ -->
+    <section class="py-20 bg-bgSecondary/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="why.title">WHY BUSINESSES CHOOSE RAWNAQ.</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.1.t">Tailored Solutions</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.1.d">Every project is designed around your specific requirements.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.2.t">Modern Technology</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.2.d">We use suitable modern technologies and development practices.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.3.t">User-Centered Design</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.3.d">We prioritize usability, accessibility, and user experience.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.4.t">Quality-Focused Development</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.4.d">We focus on clean implementation, testing, and reliability.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.5.t">Clear Communication</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.5.d">We value transparency and collaboration throughout the project.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg/70 border border-white/5 hover:border-brandCyan/30 transition">
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="why.6.t">Growth-Oriented Thinking</h3>
+            <p class="text-sm text-textMuted" data-i18n="why.6.d">We build solutions with your future business goals in mind.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PORTFOLIO (Ready for future real projects) -->
+    <section id="portfolio" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4" data-i18n="portfolio.title">OUR WORK SPEAKS THROUGH EXPERIENCE.</h2>
+          <p class="text-textMuted text-sm" data-i18n="portfolio.note">Selected case studies and upcoming client showcases will be published here. Below are concept showcases.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12" id="portfolioFilters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 transition">All Projects</button>
+          <button data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 transition">Websites</button>
+          <button data-filter="app" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 transition">Mobile Apps</button>
+          <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 transition">UI/UX Design</button>
+          <button data-filter="software" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 transition">Custom Software</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+          <!-- Concept Card 1 -->
+          <div class="portfolio-item card-premium rounded-2xl p-6" data-category="web">
+            <div class="h-44 rounded-xl bg-gradient-to-br from-bgPrimary to-brandBlue/20 border border-white/10 flex flex-col items-center justify-center mb-5 text-center p-4">
+              <span class="px-2.5 py-1 rounded bg-brandCyan/15 text-brandCyan text-[10px] font-bold uppercase mb-2">Concept Design</span>
+              <i data-lucide="layout-template" class="w-8 h-8 text-white/70"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Corporate Web Platform</h3>
+            <p class="text-xs text-textMuted mb-4">Modern B2B corporate identity and responsive web platform concept.</p>
+            <div class="flex flex-wrap gap-2 text-[10px] text-brandCyan font-semibold">
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">Next.js</span>
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">Tailwind</span>
+            </div>
+          </div>
+
+          <!-- Concept Card 2 -->
+          <div class="portfolio-item card-premium rounded-2xl p-6" data-category="app">
+            <div class="h-44 rounded-xl bg-gradient-to-br from-bgPrimary to-brandCyan/20 border border-white/10 flex flex-col items-center justify-center mb-5 text-center p-4">
+              <span class="px-2.5 py-1 rounded bg-brandCyan/15 text-brandCyan text-[10px] font-bold uppercase mb-2">Concept Design</span>
+              <i data-lucide="smartphone" class="w-8 h-8 text-white/70"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Service Booking App</h3>
+            <p class="text-xs text-textMuted mb-4">Cross-platform mobile experience concept for on-demand bookings.</p>
+            <div class="flex flex-wrap gap-2 text-[10px] text-brandCyan font-semibold">
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">Flutter</span>
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">Firebase</span>
+            </div>
+          </div>
+
+          <!-- Concept Card 3 -->
+          <div class="portfolio-item card-premium rounded-2xl p-6" data-category="software">
+            <div class="h-44 rounded-xl bg-gradient-to-br from-bgPrimary to-brandBlue/25 border border-white/10 flex flex-col items-center justify-center mb-5 text-center p-4">
+              <span class="px-2.5 py-1 rounded bg-brandCyan/15 text-brandCyan text-[10px] font-bold uppercase mb-2">Concept Design</span>
+              <i data-lucide="bar-chart-3" class="w-8 h-8 text-white/70"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Analytics Dashboard</h3>
+            <p class="text-xs text-textMuted mb-4">Internal operations and workflow automation dashboard concept.</p>
+            <div class="flex flex-wrap gap-2 text-[10px] text-brandCyan font-semibold">
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">React</span>
+              <span class="px-2 py-0.5 rounded bg-brandBlue/15">Node.js</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PROCESS -->
+    <section class="py-20 bg-bgSecondary/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="process.title">FROM IDEA TO DIGITAL REALITY.</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">01</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s1">Discovery</h3>
+            <p class="text-xs text-textMuted">We understand your business, goals, audience, and project requirements.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">02</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s2">Strategy & Planning</h3>
+            <p class="text-xs text-textMuted">We define the project scope, technical direction, and development roadmap.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">03</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s3">UI/UX Design</h3>
+            <p class="text-xs text-textMuted">We create intuitive interfaces and interactive prototypes.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">04</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s4">Development</h3>
+            <p class="text-xs text-textMuted">We transform approved designs into functional digital products.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">05</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s5">Testing & QA</h3>
+            <p class="text-xs text-textMuted">We test functionality, responsiveness, performance, and usability.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-cardBg border border-white/5">
+            <span class="text-brandCyan font-extrabold text-sm">06</span>
+            <h3 class="text-lg font-bold text-white mt-1 mb-2" data-i18n="process.s6">Launch & Support</h3>
+            <p class="text-xs text-textMuted">We prepare the product for launch and provide agreed post-launch support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: INSIGHTS -->
+    <section id="insights" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="insights.title">INSIGHTS THAT MOVE YOUR BUSINESS FORWARD.</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card-premium rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-brandCyan uppercase tracking-wider">Web Strategy</span>
+              <h3 class="text-lg font-bold text-white mt-2 mb-3">5 Reasons Your Business Needs a Website.</h3>
+              <p class="text-xs text-textMuted leading-relaxed mb-5">A modern website builds credibility, reaches customers 24/7, and acts as the central hub of your brand.</p>
+            </div>
+            <a href="#contact" class="text-xs font-semibold text-brandCyan hover:text-white transition">Read Article →</a>
+          </article>
+          <article class="card-premium rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-brandCyan uppercase tracking-wider">Mobile & Web</span>
+              <h3 class="text-lg font-bold text-white mt-2 mb-3">Website vs Mobile App: What Does Your Business Need?</h3>
+              <p class="text-xs text-textMuted leading-relaxed mb-5">Choosing the right platform depends on user engagement, budget, and your operational workflow.</p>
+            </div>
+            <a href="#contact" class="text-xs font-semibold text-brandCyan hover:text-white transition">Read Article →</a>
+          </article>
+          <article class="card-premium rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-brandCyan uppercase tracking-wider">UI/UX Design</span>
+              <h3 class="text-lg font-bold text-white mt-2 mb-3">How Good UI/UX Design Improves Customer Experience.</h3>
+              <p class="text-xs text-textMuted leading-relaxed mb-5">Clear navigation and thoughtful interfaces reduce friction and turn visitors into loyal customers.</p>
+            </div>
+            <a href="#contact" class="text-xs font-semibold text-brandCyan hover:text-white transition">Read Article →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: FAQ -->
+    <section class="py-20 bg-bgSecondary/60 border-y border-white/5">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center mb-12" data-i18n="faq.title">FREQUENTLY ASKED QUESTIONS.</h2>
+        <div class="space-y-3" id="faqAccordion">
+          <div class="faq-item bg-cardBg border border-white/5 rounded-xl overflow-hidden">
+            <button class="faq-btn w-full px-6 py-4 text-start font-semibold text-white flex justify-between items-center text-sm">
+              <span>What services does Rawnaq Solutions provide?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-brandCyan transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-xs text-textMuted leading-relaxed">
+              We specialize in Website Development, Mobile App Development (iOS & Android), UI/UX Design, and Custom Software Development.
+            </div>
+          </div>
+          <div class="faq-item bg-cardBg border border-white/5 rounded-xl overflow-hidden">
+            <button class="faq-btn w-full px-6 py-4 text-start font-semibold text-white flex justify-between items-center text-sm">
+              <span>How long does it take to develop a website?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-brandCyan transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-xs text-textMuted leading-relaxed">
+              Timelines depend on project scope, features, and complexity. After reviewing your requirements, we provide a clear roadmap.
+            </div>
+          </div>
+          <div class="faq-item bg-cardBg border border-white/5 rounded-xl overflow-hidden">
+            <button class="faq-btn w-full px-6 py-4 text-start font-semibold text-white flex justify-between items-center text-sm">
+              <span>Can you develop both iOS and Android applications?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-brandCyan transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-xs text-textMuted leading-relaxed">
+              Yes, we develop both native and cross-platform mobile applications tailored to your target audience and business needs.
+            </div>
+          </div>
+          <div class="faq-item bg-cardBg border border-white/5 rounded-xl overflow-hidden">
+            <button class="faq-btn w-full px-6 py-4 text-start font-semibold text-white flex justify-between items-center text-sm">
+              <span>How can I request a project quotation?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-brandCyan transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-6 pb-4 text-xs text-textMuted leading-relaxed">
+              You can submit your project details using the contact form below or message us directly on WhatsApp at +971 50 307 8062.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: CONTACT & QUOTE -->
+    <section id="contact" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-brandCyan text-xs font-bold uppercase tracking-[0.2em]">GET IN TOUCH</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="contact.title">YOUR NEXT BIG IDEA STARTS HERE.</h2>
+          <p class="text-textMuted text-sm leading-relaxed" data-i18n="contact.subtitle">
+            Let's turn your vision into a powerful digital experience. Tell us about your project and our team will respond promptly.
+          </p>
+          <div class="space-y-4 pt-4">
+            <a href="mailto:info@rawnaq.pro" class="flex items-center gap-4 p-4 rounded-xl bg-cardBg border border-white/5 hover:border-brandCyan/40 transition">
+              <div class="w-10 h-10 rounded-lg bg-brandBlue/15 text-brandCyan flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5"></i></div>
+              <div>
+                <div class="text-xs text-textMuted">Official Email</div>
+                <div class="text-sm font-semibold text-white">info@rawnaq.pro</div>
+              </div>
+            </a>
+            <a href="https://wa.me/971503078062" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-cardBg border border-white/5 hover:border-brandCyan/40 transition">
+              <div class="w-10 h-10 rounded-lg bg-green-500/15 text-green-400 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+              <div>
+                <div class="text-xs text-textMuted">WhatsApp</div>
+                <div class="text-sm font-semibold text-white" dir="ltr">+971 50 307 8062</div>
+              </div>
+            </a>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-cardBg border border-white/5">
+              <div class="w-10 h-10 rounded-lg bg-brandBlue/15 text-brandCyan flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+              <div>
+                <div class="text-xs text-textMuted">Location</div>
+                <div class="text-sm font-semibold text-white">Abu Dhabi, United Arab Emirates</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="card-premium rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Full Name *</label>
+                <input type="text" required name="name" class="form-input" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Business / Company</label>
+                <input type="text" name="company" class="form-input" placeholder="Company name" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Email Address *</label>
+                <input type="email" required name="email" class="form-input" placeholder="you@company.com" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Phone / WhatsApp</label>
+                <input type="tel" name="phone" class="form-input" placeholder="+971 ..." />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Service Required *</label>
+                <select name="service" required class="form-input">
+                  <option value="">Select a service</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Custom Software Development">Custom Software Development</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-textLight mb-1.5">Project Budget Range</label>
+                <select name="budget" class="form-input">
+                  <option value="Not specified">Select budget</option>
+                  <option value="Under $1,000">Under $1,000</option>
+                  <option value="$1,000 – $3,000">$1,000 – $3,000</option>
+                  <option value="$3,000 – $5,000">$3,000 – $5,000</option>
+                  <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+                  <option value="$10,000+">$10,000+</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textLight mb-1.5">Project Description *</label>
+              <textarea required name="message" rows="4" class="form-input" placeholder="Tell us about your project goals..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan text-white font-semibold text-sm shadow-lg shadow-brandBlue/25 hover:opacity-95 transition">
+              Send Inquiry via WhatsApp / Email
+            </button>
+            <p id="formFeedback" class="hidden text-xs text-center text-brandCyan font-medium"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-bgSecondary border-t border-white/10 pt-14 pb-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/5">
+      <div class="space-y-4">
+        <div class="font-extrabold text-xl text-white">Rawnaq <span class="text-brandCyan">Solutions</span></div>
+        <p class="text-xs text-textMuted leading-relaxed">
+          Rawnaq Solutions is a technology company specializing in website development, mobile application development, and custom digital solutions.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-4">Navigation</h4>
+        <ul class="space-y-2 text-xs text-textMuted">
+          <li><a href="#home" class="hover:text-white">Home</a></li>
+          <li><a href="#about" class="hover:text-white">About Us</a></li>
+          <li><a href="#services" class="hover:text-white">Services</a></li>
+          <li><a href="#portfolio" class="hover:text-white">Portfolio</a></li>
+          <li><a href="#contact" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-4">Services</h4>
+        <ul class="space-y-2 text-xs text-textMuted">
+          <li><a href="#services" class="hover:text-white">Website Development</a></li>
+          <li><a href="#services" class="hover:text-white">Mobile App Development</a></li>
+          <li><a href="#services" class="hover:text-white">UI/UX Design</a></li>
+          <li><a href="#services" class="hover:text-white">Custom Software</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-4">Connect</h4>
+        <ul class="space-y-2 text-xs text-textMuted">
+          <li>info@rawnaq.pro</li>
+          <li dir="ltr">+971 50 307 8062</li>
+          <li>Abu Dhabi, UAE</li>
+          <li><a href="https://instagram.com/rawnaq_solutions" target="_blank" rel="noopener" class="text-brandCyan hover:underline">Instagram: @rawnaq_solutions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-textMuted gap-4">
+      <p>© 2026 Rawnaq Solutions. All Rights Reserved.</p>
+      <p>rawnaq.pro</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/971503078062" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 ltr:right-6 rtl:left-6 z-50 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-2xl hover:scale-110 transition">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

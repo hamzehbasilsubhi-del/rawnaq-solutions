@@ -1,0 +1,53 @@
+/* Custom Brand Styles for Rawnaq Solutions */
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #087FE5 0%, #16B9ED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-premium {
+  background: rgba(16, 36, 65, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-premium:hover {
+  transform: translateY(-4px);
+  border-color: rgba(22, 185, 237, 0.35);
+  box-shadow: 0 20px 40px -15px rgba(8, 127, 229, 0.2);
+}
+
+.form-input {
+  width: 100%;
+  background: #0B1C38;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #16B9ED;
+  box-shadow: 0 0 0 3px rgba(22, 185, 237, 0.15);
+}
+
+.filter-btn.active {
+  background: linear-gradient(90deg, #087FE5 0%, #16B9ED 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* RTL Font Switch */
+html[dir="rtl"] body {
+  font-family: 'Cairo', sans-serif;
+}
